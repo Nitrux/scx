@@ -6,17 +6,6 @@
 
 Builds the Nitrux `scx` package with sched_ext schedulers and monitoring tools from [sched-ext/scx](https://github.com/sched-ext/scx).
 
-# Building
-
-Set the upstream release in `UPSTREAM_VERSION` and the Nitrux kernel in `VERSION`. With the Nitrux testing APT repository configured, run:
-
-```sh
-./scripts/install-build-deps.sh
-./scripts/build-deb.sh
-```
-
-Packages are written to `build/`. Set `PACKAGE_VERSION` to override the Debian package version; its upstream version must match `UPSTREAM_VERSION`.
-
 # Licensing
 
 Build and packaging automation uses **BSD-3-Clause** (see `LICENSE`). Upstream source and package content retain their respective licenses.
