@@ -10,11 +10,6 @@ on:
         type: choice
         options:
         - testing
-      packageVersion:
-        description: 'Package Version'
-        required: true
-        type: string
-        default: '1.1.5-101nitrux2'
 
 jobs:
   build-amd64:
@@ -70,8 +65,6 @@ jobs:
             "linux-image-$kernel_version" "linux-headers-$kernel_version"
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
-        env:
-          PACKAGE_VERSION: ${{ inputs.packageVersion }}
       - uses: actions/upload-artifact@v4
         with:
           name: deb-package-amd64
@@ -132,8 +125,6 @@ jobs:
             "linux-image-$kernel_version" "linux-headers-$kernel_version"
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
-        env:
-          PACKAGE_VERSION: ${{ inputs.packageVersion }}
       - uses: actions/upload-artifact@v4
         with:
           name: deb-package-arm64
