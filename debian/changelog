@@ -1,3 +1,23 @@
+scx (1.1.5-101nitrux7) unstable; urgency=medium
+
+  * Use the NVIDIA workflow's repository setup and upgrade sequence.
+  * Install the matching kernel and headers before other build dependencies.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 16:20:39 -0600
+
+scx (1.1.5-101nitrux6) unstable; urgency=medium
+
+  * Select the Debian snapshot before installing workflow packages.
+  * Log APT candidates and certificate dependencies before the build.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 16:15:37 -0600
+
+scx (1.1.5-101nitrux5) unstable; urgency=medium
+
+  * Add SPDX headers and section comments to the build scripts.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 16:12:40 -0600
+
 scx (1.1.5-101nitrux4) unstable; urgency=medium
 
   * Shorten the README to package and build essentials.

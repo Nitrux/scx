@@ -29,6 +29,7 @@ jobs:
     steps:
       - name: Install CA certificates
         run: apt update && apt install --no-install-recommends -y ca-certificates
+
       - name: Update APT sources and upgrade
         run: |
           echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/10-no-check-valid-until
@@ -41,19 +42,32 @@ jobs:
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
           Architectures: amd64
           EOF
-          apt update && apt full-upgrade -y
-      - name: Setup amd64 environment
-        run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
-      - run: gem install package_cloud
-      - uses: actions/checkout@v4
-      - name: Add Nitrux kernel repository
-        run: |
-          apt install --no-install-recommends -y curl gnupg
+          apt update
+          apt full-upgrade -y
+          apt install --no-install-recommends -y -o Dpkg::Options::=--force-overwrite curl gnupg
           install -d -m 0755 /etc/apt/keyrings
           curl -fsSL https://packagecloud.io/nitrux/testing/gpgkey -o /tmp/nitrux-testing.gpgkey
           gpg --dearmor --yes -o /etc/apt/keyrings/nitrux-testing.gpg /tmp/nitrux-testing.gpgkey
           chmod 0644 /etc/apt/keyrings/nitrux-testing.gpg
           echo 'deb [signed-by=/etc/apt/keyrings/nitrux-testing.gpg] https://packagecloud.io/nitrux/testing/debian/ duke main' > /etc/apt/sources.list.d/nitrux.list
+          apt update
+          apt update && apt full-upgrade -y
+
+      - name: Setup amd64 environment
+        run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
+      - run: gem install package_cloud
+      - uses: actions/checkout@v4
+      - name: Diagnose Nitrux kernel package candidates
+        run: |
+          apt-get update -q
+          kernel_version="$(tr -d '[:space:]' < VERSION)"
+          apt-cache policy nitrux-sb-cert "linux-image-$kernel_version" "linux-headers-$kernel_version"
+          apt-cache depends nitrux-sb-cert
+      - name: Install matching kernel and headers
+        run: |
+          kernel_version="$(tr -d '[:space:]' < VERSION)"
+          apt install --no-install-recommends -y -o Dpkg::Options::=--force-overwrite \
+            "linux-image-$kernel_version" "linux-headers-$kernel_version"
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
         env:
@@ -77,6 +91,7 @@ jobs:
     steps:
       - name: Install CA certificates
         run: apt update && apt install --no-install-recommends -y ca-certificates
+
       - name: Update APT sources and upgrade
         run: |
           echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/10-no-check-valid-until
@@ -89,19 +104,32 @@ jobs:
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
           Architectures: arm64
           EOF
-          apt update && apt full-upgrade -y
-      - name: Setup arm64 environment
-        run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
-      - run: gem install package_cloud
-      - uses: actions/checkout@v4
-      - name: Add Nitrux kernel repository
-        run: |
-          apt install --no-install-recommends -y curl gnupg
+          apt update
+          apt full-upgrade -y
+          apt install --no-install-recommends -y -o Dpkg::Options::=--force-overwrite curl gnupg
           install -d -m 0755 /etc/apt/keyrings
           curl -fsSL https://packagecloud.io/nitrux/testing/gpgkey -o /tmp/nitrux-testing.gpgkey
           gpg --dearmor --yes -o /etc/apt/keyrings/nitrux-testing.gpg /tmp/nitrux-testing.gpgkey
           chmod 0644 /etc/apt/keyrings/nitrux-testing.gpg
           echo 'deb [signed-by=/etc/apt/keyrings/nitrux-testing.gpg] https://packagecloud.io/nitrux/testing/debian/ duke main' > /etc/apt/sources.list.d/nitrux.list
+          apt update
+          apt update && apt full-upgrade -y
+
+      - name: Setup arm64 environment
+        run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
+      - run: gem install package_cloud
+      - uses: actions/checkout@v4
+      - name: Diagnose Nitrux kernel package candidates
+        run: |
+          apt-get update -q
+          kernel_version="$(tr -d '[:space:]' < VERSION)"
+          apt-cache policy nitrux-sb-cert "linux-image-$kernel_version" "linux-headers-$kernel_version"
+          apt-cache depends nitrux-sb-cert
+      - name: Install matching kernel and headers
+        run: |
+          kernel_version="$(tr -d '[:space:]' < VERSION)"
+          apt install --no-install-recommends -y -o Dpkg::Options::=--force-overwrite \
+            "linux-image-$kernel_version" "linux-headers-$kernel_version"
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
         env:
