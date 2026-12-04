@@ -1,0 +1,13 @@
+scx (1.1.5-101nitrux2) unstable; urgency=medium
+
+  * Include scx_rburst, scx_rlocal, scx_rvtime, and scx_reevdf.
+  * Install Rust BPF build tools and reject missing or empty BPF objects.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Thu, 03 Dec 2026 23:43:43 -0600
+
+scx (1.1.5-101nitrux1) unstable; urgency=medium
+
+  * Package sched_ext schedulers for the Nitrux kernel.
+  * Add Nitrux package build scripts and Packagecloud Actions workflow.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Thu, 03 Dec 2026 23:05:32 -0600

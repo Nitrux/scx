@@ -1,0 +1,47 @@
+#!/usr/bin/make -f
+
+export CARGO_TARGET_DIR := $(CURDIR)/target
+export RUSTUP_TOOLCHAIN := stable
+export BPF_CLANG := clang-22
+export PATH := /usr/lib/llvm-22/bin:$(PATH)
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+DEB_BUILD_ARCH ?= $(shell dpkg-architecture -qDEB_BUILD_ARCH)
+ifeq ($(DEB_BUILD_ARCH):$(DEB_HOST_ARCH),amd64:amd64)
+export RUSTFLAGS := $(RUSTFLAGS) -C target-cpu=x86-64-v3 -C opt-level=3
+export DEB_CFLAGS_MAINT_APPEND := -march=x86-64-v3
+export DEB_CXXFLAGS_MAINT_APPEND := -march=x86-64-v3
+endif
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	test -n "$(KERNEL_VERSION)"
+	test -d /lib/modules/$(KERNEL_VERSION)/build
+
+override_dh_auto_build:
+	cargo fetch --locked
+	cargo build --release --frozen --workspace \
+		--exclude xtask --exclude vmlinux_docify --exclude scx_arena_selftests
+# Upstream permits empty BPF objects when build tools are missing. Reject them.
+	@set -e; \
+	for scheduler in scx_rburst scx_rlocal scx_rvtime scx_reevdf; do \
+		for variant in legacy sized; do \
+			for object in target/release/build/"$$scheduler"-*/out/scheduler-"$$variant".bpf.o; do \
+				test -s "$$object" || { echo "Missing or empty Rust BPF object: $$object" >&2; exit 1; }; \
+			done; \
+		done; \
+	done
+
+override_dh_auto_test:
+
+# Build and install explicitly; these are Cargo workspaces.
+override_dh_auto_install:
+	find target/release -maxdepth 1 -type f -executable ! -name '*.so' \
+		-exec install -Dm755 -t debian/scx/usr/bin/ {} +
+
+override_dh_auto_clean:
+
+# Record the target kernel rather than the Actions runner's running kernel.
+override_dh_gencontrol:
+	dh_gencontrol -- -Vnitrux:Kernel-Depends=linux-image-$(KERNEL_VERSION)

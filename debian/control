@@ -1,0 +1,16 @@
+Source: scx
+Section: misc
+Priority: optional
+Maintainer: Nitrux Latinoamericana S.C. <hello@nxos.org>
+Build-Depends: debhelper-compat (= 13), pkg-config, clang-22, llvm-22, libclang-22-dev, libelf-dev, libzstd-dev, zlib1g-dev, libcap-dev, libcap-ng-dev, libssl-dev, protobuf-compiler, libseccomp-dev, binutils-dev, cmake, meson, ninja-build, python3
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/sched-ext/scx
+
+Package: scx
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${nitrux:Kernel-Depends}, scx-tools
+Description: sched_ext schedulers and tools
+ sched_ext enables implementing Linux kernel thread schedulers in BPF.
+ This package contains scheduler implementations and monitoring tools.
+ Built for the selected Nitrux kernel.
