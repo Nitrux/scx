@@ -1,3 +1,9 @@
+scx (1.1.5-101nitrux10) unstable; urgency=medium
+
+  * Use llvm-22-dev and the LLVM 22 backend for bpf-linker.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 16:30:53 -0600
+
 scx (1.1.5-101nitrux9) unstable; urgency=medium
 
   * Disable automatic debug symbol packages.

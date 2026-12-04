@@ -43,20 +43,11 @@ fi
 
 # -- Install Rust BPF build tools.
 
-# Rust BPF bitcode must be linked with the LLVM major used by Rust.
 export PATH="$CARGO_HOME/bin:$PATH"
 export RUSTUP_TOOLCHAIN=stable
 rustup component add rust-src --toolchain stable
-rust_llvm_major="$(rustc --version --verbose | awk '/^LLVM version:/ {split($3, version, "."); print version[1]}')"
-case "$rust_llvm_major" in
-    21|22|23) ;;
-    *)
-        echo "bpf-linker 0.13.0 does not support Rust's LLVM version: $rust_llvm_major" >&2
-        exit 1
-        ;;
-esac
-"${APT_COMMAND[@]}" install -y --no-install-recommends "llvm-$rust_llvm_major-dev"
-LLVM_PREFIX="/usr/lib/llvm-$rust_llvm_major" \
+"${APT_COMMAND[@]}" install -y --no-install-recommends llvm-22-dev
+LLVM_PREFIX="/usr/lib/llvm-22" \
     cargo install bpf-linker --version 0.13.0 --locked --force \
-    --no-default-features --features "llvm-$rust_llvm_major"
+    --no-default-features --features llvm-22
 bpf-linker --version
