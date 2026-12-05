@@ -45,7 +45,7 @@ fi
 
 export PATH="$CARGO_HOME/bin:$PATH"
 export RUSTUP_TOOLCHAIN=stable
-rustup component add rust-src --toolchain stable
+rustup toolchain install 1.96.1 --profile minimal --component rust-src
 "${APT_COMMAND[@]}" install -y --no-install-recommends llvm-22-dev
 LLVM_PREFIX="/usr/lib/llvm-22" \
     cargo install bpf-linker --version 0.13.0 --locked --force \

@@ -1,3 +1,16 @@
+scx (1.1.5-101nitrux13) unstable; urgency=medium
+
+  * Check Rust BPF objects in Cargo's scheduler/hash output directories.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Sat, 05 Dec 2026 00:34:03 -0600
+
+scx (1.1.5-101nitrux12) unstable; urgency=medium
+
+  * Build Rust BPF objects with Rust 1.96.1 to match the LLVM 22 linker.
+  * Keep stable Rust for host programs.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Sat, 05 Dec 2026 00:30:32 -0600
+
 scx (1.1.5-101nitrux11) unstable; urgency=medium
 
   * Regenerate stale Rust BPF lockfiles before the locked scheduler builds.
