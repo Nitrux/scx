@@ -48,7 +48,7 @@ override_dh_auto_clean:
 
 # Record the target kernel rather than the Actions runner's running kernel.
 override_dh_gencontrol:
-	dh_gencontrol -- -Vnitrux:Kernel-Depends=linux-image-$(KERNEL_VERSION)
+	dh_gencontrol -- "-Vnitrux:Kernel-Depends=linux-image-$(KERNEL_VERSION) | linux-image-$(KERNEL_VERSION)-znver4"
 
 override_dh_strip:
 	dh_strip --no-automatic-dbgsym
