@@ -1,3 +1,9 @@
+scx (1.1.5-101nitrux18) unstable; urgency=medium
+
+  * Remove the runtime dependency on a specific Nitrux kernel image.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Mon, 21 Dec 2026 14:09:42 -0600
+
 scx (1.1.5-101nitrux17) unstable; urgency=medium
 
   * Build against Nitrux kernel 7.3.10.

@@ -9,7 +9,7 @@ Homepage: https://github.com/sched-ext/scx
 
 Package: scx
 Architecture: linux-any
-Depends: ${shlibs:Depends}, ${misc:Depends}, ${nitrux:Kernel-Depends}, scx-tools
+Depends: ${shlibs:Depends}, ${misc:Depends}, scx-tools
 Description: sched_ext schedulers and tools
  sched_ext enables implementing Linux kernel thread schedulers in BPF.
  This package contains scheduler implementations and monitoring tools.
