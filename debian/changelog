@@ -1,3 +1,9 @@
+scx (1.1.5-101nitrux19) unstable; urgency=medium
+
+  * Update Debian snapshot to 20261217T083433Z.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Tue, 29 Dec 2026 18:30:11 -0600
+
 scx (1.1.5-101nitrux18) unstable; urgency=medium
 
   * Remove the runtime dependency on a specific Nitrux kernel image.
